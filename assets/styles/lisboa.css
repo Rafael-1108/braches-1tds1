@@ -1,0 +1,298 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0000 0%, #ff3333 100%);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 48px 36px 40px 36px;
+    border-radius: 28px;
+    box-shadow: 0 24px 80px 0 rgba(255, 0, 0, 0.18), 0 4px 32px rgba(0,0,0,0.18);
+    text-align: center;
+    max-width: 420px;
+    position: relative;
+    overflow: hidden;
+    animation: popIn 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+    transition: 
+        transform 0.35s cubic-bezier(.68,-0.55,.27,1.55),
+        box-shadow 0.35s,
+        background 0.35s,
+        filter 0.25s;
+    cursor: pointer;
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.85) translateY(40px);}
+    80% { transform: scale(1.05) translateY(-8px);}
+    100% { opacity: 1; transform: scale(1) translateY(0);}
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: -60%;
+    left: -60%;
+    width: 220%;
+    height: 220%;
+    background: radial-gradient(circle at 60% 40%, #ffb3b3 0%, transparent 70%);
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card:hover, .card:focus-within {
+    background: linear-gradient(120deg, #fff 60%, #ffeaea 100%);
+    box-shadow: 0 36px 120px 0 rgba(255, 0, 0, 0.28), 0 8px 40px rgba(0,0,0,0.22);
+    transform: scale(1.04) rotateY(8deg);
+    filter: brightness(1.03) saturate(1.1);
+}
+
+.card:active {
+    transform: scale(0.98) rotateY(-8deg);
+    filter: brightness(0.96) blur(0.5px);
+}
+
+.card:focus-within,
+.card:focus {
+    outline: 3px solid #ff3333;
+    outline-offset: 5px;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0.0) 60%, rgba(255,0,0,0.07) 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+    z-index: 1;
+}
+.card:hover::after, .card:focus-within::after {
+    opacity: 1;
+    animation: shine 1.2s linear;
+}
+@keyframes shine {
+    0% { opacity: 0; }
+    30% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+h1 {
+    color: #ff3333;
+    margin-bottom: 12px;
+    font-size: 2.3em;
+    letter-spacing: 1px;
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.card:hover h1,
+.card:focus-within h1 {
+    color: #b30000;
+    text-shadow: 0 2px 16px #ffb3b3, 0 0px 2px #fff;
+}
+
+.cargo {
+    color: #888;
+    font-style: italic;
+    margin-bottom: 28px;
+    font-size: 1.1em;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+    z-index: 2;
+    position: relative;
+}
+
+.card:hover .cargo,
+.card:focus-within .cargo {
+    color: #ff3333;
+}
+
+.info {
+    margin-bottom: 18px;
+    z-index: 2;
+    position: relative;
+}
+
+.card .info p {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.6);
+    color: #222;
+    font-size: 1.07em;
+    box-shadow: 0 1px 6px rgba(255,0,0,0.04);
+    transition: 
+        background 0.25s,
+        color 0.25s,
+        padding-left 0.25s,
+        box-shadow 0.25s;
+}
+
+.card .info p:hover, .card .info p:focus {
+    background: #ffeaea;
+    color: #b30000;
+    padding-left: 22px;
+    box-shadow: 0 2px 16px #ffb3b3;
+    cursor: pointer;
+}
+
+.card .info p:active {
+    background: #ffcccc;
+    color: #ff3333;
+}
+
+.button-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 18px;
+    z-index: 2;
+    position: relative;
+}
+
+.card button {
+    background: linear-gradient(90deg, #ff3333 60%, #ffb3b3 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 28px;
+    font-size: 1em;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(255,0,0,0.12);
+    cursor: pointer;
+    transition: 
+        background 0.25s,
+        transform 0.18s,
+        box-shadow 0.25s;
+    outline: none;
+}
+
+.card button:hover, .card button:focus {
+    background: linear-gradient(90deg, #b30000 60%, #ff3333 100%);
+    transform: scale(1.07);
+    box-shadow: 0 4px 18px #ffb3b3;
+}
+
+.card button:active {
+    background: #ffb3b3;
+    color: #b30000;
+    transform: scale(0.97);
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 28px 8vw 24px 8vw;
+        max-width: 98vw;
+    }
+    h1 {
+        font-size: 1.4em;
+    }
+}
+
+body {
+    position: relative;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -2;
+    pointer-events: none;
+    background: linear-gradient(135deg, #1a0000 0%, #ff3333 100%);
+    animation: waveBg 8s ease-in-out infinite alternate;
+    opacity: 1;
+}
+
+@keyframes waveBg {
+    0% {
+        background-position: 0% 50%;
+        filter: blur(0px) brightness(1.08) saturate(1.25);
+        clip-path: ellipse(140% 110% at 50% 100%);
+    }
+    30% {
+        background-position: 30% 70%;
+        filter: blur(6px) brightness(1.18) saturate(1.35);
+        clip-path: ellipse(120% 90% at 45% 90%);
+    }
+    60% {
+        background-position: 70% 30%;
+        filter: blur(10px) brightness(1.22) saturate(1.45);
+        clip-path: ellipse(160% 130% at 55% 95%);
+    }
+    100% {
+        background-position: 100% 50%;
+        filter: blur(4px) brightness(1.12) saturate(1.3);
+        clip-path: ellipse(140% 110% at 50% 100%);
+    }
+}
+
+/* Melhora a nitidez e suavidade dos gradientes e sombras */
+html {
+    image-rendering: optimizeQuality;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Gradiente de fundo mais suave e menos saturado */
+body, body::before {
+    background: linear-gradient(135deg, #2c0505 0%, #ff0404 100%);
+}
+
+/* Cartão com sombra mais difusa e menos saturada */
+.card {
+    box-shadow: 0 24px 80px 0 rgba(255, 51, 51, 0.13), 0 4px 32px rgba(0,0,0,0.13);
+    background: rgba(255,255,255,0.99);
+}
+
+/* Gradiente de hover mais sutil */
+.card:hover, .card:focus-within {
+    background: linear-gradient(120deg, #fff 70%, #ffeaea 100%);
+    box-shadow: 0 36px 120px 0 rgba(255, 51, 51, 0.18), 0 8px 40px rgba(0,0,0,0.13);
+}
+
+/* Ajusta o gradiente do botão para um vermelho mais suave */
+.card button {
+    background: linear-gradient(90deg, #ff6666 60%, #ffd6d6 100%);
+    color: #fff;
+}
+
+/* Hover do botão com contraste mais suave */
+.card button:hover, .card button:focus {
+    background: linear-gradient(90deg, #b30000 60%, #ff6666 100%);
+    box-shadow: 0 4px 18px #ffd6d6;
+}
+
+/* Corrige o gradiente do ::before do card para menos saturação */
+.card::before {
+    background: radial-gradient(circle at 60% 40%, #ffd6d6 0%, transparent 70%);
+    opacity: 0.13;
+}
+
+/* Melhora a responsividade em telas pequenas */
+@media (max-width: 400px) {
+    .card {
+        padding: 18px 2vw 12px 2vw;
+        max-width: 99vw;
+    }
+    h1 {
+        font-size: 1.1em;
+    }
+}
