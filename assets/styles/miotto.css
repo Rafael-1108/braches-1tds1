@@ -4,7 +4,7 @@
   box-sizing: border-box;
 
   body {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #f077de 0%, #5f247c 100%);
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   display: flex;
   justify-content: center;
@@ -34,7 +34,7 @@
 }
 
 h1 {
-  color: #667eea;
+  color: #a40799;
   margin-bottom: 10px;
   font-size: 2em;
 }
