@@ -5,7 +5,7 @@
 }
 
 body {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #fcaad5 0%, #ee5daa 100%);
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   display: flex;
   justify-content: center;
@@ -17,7 +17,7 @@ body {
   background: rgba(255, 255, 255, 0.95);
   padding: 40px;
   border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 20px 60px rgba(249, 183, 207, 0.3);
   text-align: center;
   max-width: 400px;
   animation: slideIn 0.5s ease;
@@ -35,13 +35,13 @@ body {
 }
 
 h1 {
-  color: #667eea;
+  color: #fc40ad;
   margin-bottom: 10px;
   font-size: 2em;
 }
 
 .cargo {
-  color: #666;
+  color: #ff7696;
   font-style: italic;
   margin-bottom: 30px;
 }
